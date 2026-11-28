@@ -72,7 +72,7 @@ def mcp(store):
             method=request.get('method'); params=request.get('params',{})
             if method=='initialize':
                 version=params.get('protocolVersion')
-                result={'protocolVersion':version if version in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25') else '2025-06-18','capabilities':{'tools':{}},'serverInfo':{'name':'weekly-plan','version':'0.1.1'}}
+                result={'protocolVersion':version if version in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25') else '2025-06-18','capabilities':{'tools':{}},'serverInfo':{'name':'weekly-plan','version':'0.1.3'}}
             elif method=='ping': result={}
             elif method=='tools/list': result={'tools':TOOLS}
             elif method=='tools/call':
@@ -99,7 +99,7 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.allowed(): return self.reply(403,{'error':'只允许本机来源'})
         if self.path=='/api/state': return self.reply(200,self.server.store.read())
         if self.path=='/api/info': return self.reply(200,{'database':str(self.server.store.path)})
-        if self.path.split('?')[0] not in ('/','/index.html','/app.js','/style.css'): return self.reply(404,{'error':'Not found'})
+        if self.path.split('?')[0] not in ('/','/index.html','/app.js','/style.css','/season.mjs'): return self.reply(404,{'error':'Not found'})
         return super().do_GET()
     def do_POST(self):
         if not self.allowed() or self.headers.get('X-Weekly-Plan')!='1': return self.reply(403,{'error':'来源校验失败'})
