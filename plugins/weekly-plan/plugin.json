@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "weekly-plan",
+  "version": "0.1.1",
+  "description": "本地八宫格周计划：通过对话管理目标、每日任务、心情和小结。",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "八宫格计划",
+        "shortDescription": "本地手帐与对话管理计划",
+        "category": "Productivity"
+      }
+    }
+  }
+}

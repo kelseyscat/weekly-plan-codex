@@ -1,0 +1,1 @@
+{"name":"weekly-plan-local","interface":{"displayName":"我的八宫格计划"},"plugins":[{"name":"weekly-plan","source":{"source":"local","path":"./plugins/weekly-plan"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}
